@@ -88,6 +88,20 @@ fn wrapping_uses_terminal_cells_and_never_splits_quoted_paths() {
 }
 
 #[test]
+fn deep_checkout_preserves_long_quoted_input() {
+    let path = format!("'/tmp/{}源 文件.c'", "long-directory/".repeat(8));
+    let command = format!("gcc -c {path}");
+    let out = String::from_utf8(render(format!("{command}\n").as_bytes())).unwrap();
+    let (_, body) = out.split_once('\n').unwrap();
+    assert!(body.contains(" \\\n          "), "{out}");
+    assert!(body.contains(&path), "{out}");
+    assert_eq!(
+        shell_words::split(body).unwrap(),
+        shell_words::split(&command).unwrap()
+    );
+}
+
+#[test]
 fn diagnostics_unknown_lines_and_non_utf8_survive() {
     let raw = b"ERROR from program\nRUN keep\ngcc -c 'bad\n\xff\xfe\n  3 | char y;\n    | ^~~\n";
     assert_eq!(render(raw), raw);

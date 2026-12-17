@@ -51,8 +51,10 @@ fn mode_and_path_behavior() {
         String::from_utf8(replay(s.clone().into_bytes(), &["--verbose"]).stdout).unwrap();
     assert!(detailed.contains("  CC        cpu/main.c\n"));
     assert!(detailed.contains("  CC        dev/main.c\n"));
+    // A deep packaging checkout can put the quoted input on a continuation.
+    let logical = detailed.replace(" \\\n          ", " ");
     for original in s.lines() {
-        assert!(detailed.contains(original))
+        assert!(logical.contains(original), "{detailed}")
     }
     assert!(
         replay(s.clone().into_bytes(), &["--quiet"])
