@@ -1,0 +1,23 @@
+[package]
+name = "buildlens"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.91"
+description = "Conservative streaming build output for interactive Linux terminals"
+license = "MIT"
+publish = false
+
+[dependencies]
+libc = "0.2"
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl", "unicode-case"] }
+serde = { version = "1", features = ["derive"] }
+shell-words = "1"
+strip-ansi-escapes = "0.2"
+toml = "0.9"
+toml_edit = "0.23"
+sha2 = "0.10"
+unicode-width = "0.2"
+
+[profile.release]
+strip = true
+lto = "thin"

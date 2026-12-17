@@ -1,0 +1,59 @@
+# BuildLens 只处理显示。修改后下次调用生效，语法错误时回退到原命令。
+[general]
+enabled = true
+theme = "minimal"  # minimal / kernel / cargo / monochrome / catppuccin / custom
+color = "auto"     # auto / always / never。NO_COLOR 优先
+show_time = true
+show_summary = true
+show_progress = true
+show_icons = false
+preserve_unknown = true  # 为保护程序输出，必须保持 true
+
+[display]
+shorten_paths = true
+collapse_flags = true
+hide_directory_messages = true
+hide_internal_commands = true
+align_columns = true
+hyperlinks = false  # 可选 OSC 8 绝对文件链接
+
+[diagnostics]
+# 原始诊断、行列、上下文及代码一律保留
+label = true
+
+[tools]
+make = true
+gcc = true
+gxx = true
+clang = true
+clangxx = true
+verilator = true
+iverilog = true
+vvp = true
+cmake = true
+ninja = true
+cargo = true
+rustc = true
+ld = true
+ar = true
+objcopy = true
+objdump = true
+yosys = true
+sbt = true
+mill = true
+
+[logging]
+enabled = false
+max_files = 10
+max_bytes = 4194304
+
+# theme = "custom" 时将标签映射为 0..255 的终端色号
+[colors]
+CC = 33
+RTL = 44
+ERROR = 196
+
+# 只对未识别的构建输出生效，首个捕获组为显示内容。正则必须以 ^ 开头。
+# [[rules]]
+# pattern = '^Generating (.+)$'
+# label = "GEN"

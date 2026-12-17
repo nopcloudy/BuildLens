@@ -1,0 +1,10 @@
+SYNTH|2. Executing SYNTH pass.
+RTL|1. Executing Verilog-2005 frontend: demo.v
+ELAB|[info] Elaborating design...
+GEN|[info] Generating FIRRTL out/Top.fir
+BUILD|[info] compiling 2 Scala sources to /tmp/test
+BUILD|   Compiling demo v0.1.0 (/tmp/demo)
+CHECK|    Checking demo v0.1.0 (/tmp/demo)
+CONFIG|-- Configuring done (0.1s)
+AR|[ 70%] Linking CXX static library libtop.a
+LINK|[2/2] Linking C executable top
