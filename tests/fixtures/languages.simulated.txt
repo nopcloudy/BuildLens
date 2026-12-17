@@ -1,0 +1,118 @@
+JAVAC|javac -d out Main.java
+KOTLIN|kotlinc Main.kt -d main.jar
+KOTLIN|kotlinc-jvm App.kt
+SCALA|scalac -d target App.scala
+GROOVY|groovyc App.groovy
+CS|csc /target:library demo.cs
+CS|mcs Program.cs
+FS|fsc hello.fs
+SWIFT|swiftc -emit-object main.swift
+OCAML|ocamlc -c main.ml
+OCAML|ocamlopt -c app.mli
+GHC|ghc -O2 Main.hs
+ELIXIR|elixirc lib/app.ex
+ERLANG|erlc hello.erl
+FC|gfortran -c demo.F90
+FC|flang-new -O3 -c kernel.f
+FC|ifx -c kernel.f95
+FC|ifort -c main.for
+ADA|gnatmake hello.adb
+ADA|gnatgcc -c foo.adb
+PASCAL|fpc hello.pas
+D|ldc2 source.d
+D|gdc -c test.d
+D|dmd main.d
+CUDA|nvcc -arch=sm_80 -c kernel.cu -o kernel.o
+HIP|hipcc -c kernel.hip
+CXX|icpx -c main.cpp
+CC|icx -c a.c
+CXX|nvc++ -c main.cpp
+CXX|clang-cl /c test.cpp
+CC|emcc hello.c -o hello.js
+CXX|em++ main.cpp -o app.js
+CPP|cpp main.c
+AS|nasm -f elf64 startup.asm
+AS|yasm -f elf64 boot.asm
+SHADER|glslangValidator -V lighting.frag
+SHADER|glslc quad.vert -o quad.spv
+SHADER|dxc -T vs_6_0 quad.hlsl
+SPIRV|spirv-as shader.spvasm
+WASM|wat2wasm demo.wat
+PROTO|protoc --cpp_out=. messages.proto
+GEN|thrift --gen java hello.thrift
+GEN|capnp compile -oc++ app.capnp
+SWIG|swig -python example.i
+BISON|bison parser.y -o parser.c
+FLEX|flex tokens.l
+BUNDLE|esbuild app.ts --bundle --outfile=out.js
+BUNDLE|swc index.ts -o output.js
+BUNDLE|babel main.jsx --out-file out.js
+CYTHON|cython -3 module.pyx
+CYTHON|cythonize -i package.pyx
+LUA|luac -o demo.luac input.lua
+TEX|pdflatex -interaction=nonstopmode paper.tex
+GO|go build -o server ./cmd/server
+CHECK|go vet ./...
+ZIG|zig build-exe hello.zig
+BUILD|zig build
+CC|zig cc -c main.c
+NIM|nim c src/app.nim
+BUILD|swift build -c release
+BUILD|nimble build
+BUILD|cabal build
+BUILD|stack build
+BUILD|dune build
+BUILD|mix compile
+BUILD|dotnet build demo.csproj
+CONFIG|meson setup build
+BUILD|meson compile -C build
+BUILD|bazel build //src:all
+BUILD|bazelisk build //...
+BUILD|xmake build all
+BUILD|scons
+BUILD|gradle assemble
+BUILD|./gradlew :app:build
+BUILD|mvn -q compile
+PACK|./mvnw clean package
+BUILD|ant compile
+BUILD|sbt -batch compile
+BUILD|mill core.compile
+TSC|tsc -p tsconfig.json
+CHECK|vue-tsc --noEmit
+CHECK|svelte-check
+PY|python -m compileall src
+PY|python3 -m py_compile app.py
+CHECK|ruby -c app.rb
+CHECK|php -l app.php
+CHECK|node --check app.js
+CHECK|mypy src
+CHECK|pyright app.py
+LINT|ruff check src
+BUILD|bun run build
+BUILD|npm run build
+BUILD|pnpm build
+BUILD|yarn build
+BUILD|vite build
+BUILD|flutter build apk
+BUILD|dart compile exe app.dart
+CHECK|deno check index.ts
+BUNDLE|rollup -c
+BUNDLE|webpack --config webpack.config.js
+RTL|ghdl -a --std=08 cpu.vhd
+ELAB|ghdl -e alu
+RTL|nvc -a cpu.vhd
+SYNTH|ghdl --synth top
+ERROR|src/app.ts(8,12): error TS2322: Type mismatch
+ERROR|Program.cs(7,15): error CS1002: ; expected
+WARNING|App.fs(20,1): warning FS0025: incomplete match
+ERROR|./main.go:4:2: undefined: missing
+ERROR|e: file:///src/Main.kt:3:8 Unresolved reference
+ERROR|ERROR: test.frag:4: syntax error
+ERROR|SyntaxError: invalid syntax
+WARNING|[WARNING] Unused parameter
+ERROR|[ERROR] Failed to execute goal
+BUILD|> Task :app:compileKotlin
+PACK|[INFO] Building jar: build/demo.jar
+CXX|[1/3] Compiling C++ object app.p/src.cc.o
+FC|[ 22%] Building Fortran object src/a.f90.o
+LINK|[2/2] Linking target app

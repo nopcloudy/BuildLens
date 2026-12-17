@@ -301,6 +301,9 @@ pub fn parse(args: &[String]) -> Event {
         return Event::Raw;
     };
     let tool = tool_name(exe);
+    if let Some(event) = super::toolchains::classify(tool, a) {
+        return event;
+    }
     let Some(p) = operands(a) else {
         return Event::Raw;
     };

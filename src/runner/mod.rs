@@ -66,7 +66,6 @@ fn passthrough(tool: &str, a: &[String]) -> bool {
         "--help",
         "--version",
         "-help",
-        "-V",
         "--print",
         "-dumpmachine",
         "-dumpversion",
@@ -81,12 +80,32 @@ fn passthrough(tool: &str, a: &[String]) -> bool {
         "--trace",
         "--json",
         "--completion",
-    ]) || a.iter().any(|s| {
-        s.starts_with("--message-format")
-            || s.starts_with("--error-format")
-            || s.starts_with("-fdiagnostics-format=")
+    ]) || (has(&["-V"]) && !matches!(tool, "glslang" | "glslangValidator"))
+        || a.iter().any(|s| {
+            s.starts_with("--message-format")
+                || s.starts_with("--error-format")
+                || s.starts_with("-fdiagnostics-format=")
+        })
+    {
+        return true;
+    }
+    if a.iter().any(|s| {
+        matches!(
+            s.as_str(),
+            "--watch"
+                | "-watch"
+                | "--machine"
+                | "--outputjson"
+                | "--json-output"
+                | "--porcelain"
+                | "--stdio"
+        ) || s.starts_with("--output-format=json")
+            || s.starts_with("--format=json")
     }) {
         return true;
+    }
+    if let Some(action) = crate::parser::toolchains::classify(tool, a) {
+        return action == Event::Raw;
     }
     match tool {
         "make" | "gmake" | "ninja" => has(&[
@@ -116,9 +135,8 @@ fn passthrough(tool: &str, a: &[String]) -> bool {
             ]) || has(&["run", "r", "--no-capture", "--nocapture"])
         }
         "cmake" => has(&["-E", "-P", "--find-package", "--system-information"]),
-        "vvp" | "sbt" | "mill" | "yosys" => {
-            tool == "vvp" || a.is_empty() || has(&["-i", "--interactive", "console", "--shell"])
-        }
+        "vvp" => true,
+        "yosys" => a.is_empty() || has(&["-i", "--interactive", "console", "--shell"]),
         "gcc" | "clang" | "g++" | "clang++" | "c++" | "cc" | "ld" | "ar" | "as" | "objcopy"
         | "objdump" | "verilator" | "iverilog" | "rustc" | "verilator_bin" => false,
         _ => true,
@@ -148,19 +166,18 @@ pub fn run(args: &[OsString], cfg: &Config, mode: Mode, force: bool, auto: bool)
     if !cfg.enabled_for(tool) || passthrough(tool, a) {
         return raw(args);
     }
-    let build = matches!(
-        tool,
-        "make"
-            | "gmake"
-            | "cmake"
-            | "ninja"
-            | "cargo"
-            | "sbt"
-            | "mill"
-            | "yosys"
-            | "verilator"
-            | "verilator_bin"
-    );
+    let build = crate::parser::toolchains::classify(tool, a).is_some()
+        || matches!(
+            tool,
+            "make"
+                | "gmake"
+                | "cmake"
+                | "ninja"
+                | "cargo"
+                | "yosys"
+                | "verilator"
+                | "verilator_bin"
+        );
     let run_target = a.iter().any(|v| {
         matches!(
             v.as_str(),

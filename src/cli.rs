@@ -4,7 +4,7 @@ const HELP: &str = r#"BuildLens · 统一构建日志
   buildlens [--raw|--verbose|--quiet|--errors-only] [--format] [--full-paths] [--] 命令 [参数...]
   buildlens --filter                 从标准输入解析已有日志
   buildlens enable|disable|status|doctor|config|install|uninstall
-  buildlens --version
+  buildlens --version | --list-tools
 默认只在前台终端中格式化。--format 可显式对非终端构建使用管道解析。
 --raw 原样执行，--verbose 分色并按类别缩进完整命令，保留参数原序，--quiet 隐藏构建动作，
 --errors-only 另隐藏已识别的警告标题和总结，未知行与诊断上下文始终保留。"#;
@@ -15,6 +15,12 @@ pub fn main() -> io::Result<i32> {
     let mut mode = Mode::Normal;
     while let Some(a) = args.peek().and_then(|s| s.to_str()) {
         match a {
+            "--list-tools" => {
+                for tool in crate::parser::toolchains::TOOLS.split_whitespace() {
+                    println!("{tool}")
+                }
+                return Ok(0);
+            }
             "--help" | "-h" => {
                 println!("{HELP}");
                 return Ok(0);

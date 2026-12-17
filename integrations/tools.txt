@@ -1,0 +1,16 @@
+make gmake cmake ninja cargo rustc
+gcc g++ cc c++ cpp clang clang++ as ar ld ld.lld objcopy objdump
+llvm-ar llvm-objcopy llvm-objdump gcc-ar
+riscv64-linux-gnu-gcc riscv64-linux-gnu-g++ riscv64-unknown-elf-gcc riscv64-unknown-elf-g++
+arm-none-eabi-gcc arm-none-eabi-g++ aarch64-linux-gnu-gcc aarch64-linux-gnu-g++
+verilator iverilog vvp yosys ghdl nvc
+go javac kotlinc kotlinc-jvm scalac groovyc dotnet csc mcs fsc swift swiftc
+zig nim nimble ocamlc ocamlopt ghc cabal stack dune elixirc mix erlc
+gfortran flang flang-new ifort ifx gnatmake gnatgcc fpc ldc2 dmd gdc
+nvcc hipcc icx icpx nvc++ emcc em++ clang-cl nasm yasm
+glslangValidator glslang glslc dxc spirv-as wat2wasm protoc thrift capnp bison flex swig
+tsc vue-tsc svelte-check esbuild rollup vite webpack swc babel
+npm pnpm yarn bun deno dart flutter
+python python3 cython cythonize mypy pyright ruff ruby php node luac
+meson bazel bazelisk xmake scons ant mvn gradle sbt mill
+latex pdflatex xelatex lualatex latexmk

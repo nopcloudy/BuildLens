@@ -24,6 +24,9 @@ pub fn parse(s: &str) -> Option<Event> {
     cmake(s)
 }
 fn cmake(s: &str) -> Option<Event> {
+    if let Some(event) = super::toolchains::status(s) {
+        return Some(event);
+    }
     for (prefix, label) in [
         ("Building CXX object ", "CXX"),
         ("Building C object ", "CC"),

@@ -1,6 +1,7 @@
 pub mod command;
 mod diagnostic;
 mod progress;
+pub mod toolchains;
 use crate::{config::Config, event::Event};
 use std::borrow::Cow;
 
@@ -26,7 +27,9 @@ pub fn parse(raw: &[u8], cfg: &Config, compiler_stream: bool, run_target: bool) 
     if s.is_empty() || s.contains('\r') {
         return Event::Raw;
     }
-    if let Some(level) = diagnostic::classify(s, compiler_stream) {
+    if let Some(level) =
+        diagnostic::classify(s, compiler_stream).or_else(|| toolchains::diagnostic(s))
+    {
         return Event::Diagnostic {
             level,
             message: text.to_owned(),

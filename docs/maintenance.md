@@ -32,7 +32,7 @@
 
 1. 只有项目自定义的简洁日志时优先用 `[[rules]]`。商业工具如 Vivado、VCS、Verdi、QuestaSim、ModelSim、Xcelium、OpenROAD、Design Compiler、HSPICE 可先经 Make 输出或 `--filter` 验证。默认不自动拦截这些独立命令。
 2. 新工具涉及真实语法时，在 `src/parser/` 增加解析器，返回现有 `Event` 类型。不能确定时返回 `Raw`。给有效命令、相似普通文本、诊断多行、无效输入各加一个测试。模拟日志用 `.simulated.txt` 命名。
-3. 需要直接调用时检查运行方式、机器输出和交互风险，再更新 `runner` 的明确允许列表、工具配置、doctor 列表与 Fish 命令表。对交互式调试器、查询选项保留直通。
+3. 在 `src/parser/toolchains.rs` 定义命令与子命令识别逻辑。需要加入自动包装时将命令名按行加入 `integrations/tools.txt`，由 `--list-tools`、Fish 和 `doctor` 共享。直接执行和日志回显复用同一组规则。交互、运行、查询、机器输出等调用返回 `Some(Event::Raw)`。仅在沿用旧解析路径时返回 `None`。
 4. 新主题只接触 `formatter/theme.rs` 和配置校验。新颜色需在 NO_COLOR、深浅背景以及小尺寸下检查。不要依赖特定字体。
 
 ## 复现
@@ -45,6 +45,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 cargo build --release
 fish -n integrations/fish/buildlens.fish
+python3 tests/languages.py
 python3 tests/acceptance.py
 python3 tests/verify_fsm.py ~/Projects/ysyx/ysyx-workbench --run-headless
 ```

@@ -1,0 +1,42 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: python3 tests/languages.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buildlens-linux-x86_64
+          path: target/release/buildlens
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --needed --noconfirm git rust fish
+      - uses: actions/checkout@v4
+      - name: Build as an unprivileged packager
+        run: |
+          useradd --create-home builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          runuser -u builder -- bash -c 'fish -n integrations/fish/buildlens.fish && bash packaging/arch/release.sh'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buildlens-arch
+          path: |
+            dist/*.pkg.tar.zst
+            dist/*.tar.gz
+            dist/SHA256SUMS
+            dist/aur/PKGBUILD
+            dist/aur/.SRCINFO
+          include-hidden-files: true

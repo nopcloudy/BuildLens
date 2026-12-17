@@ -1,5 +1,12 @@
 # 本机验收记录
 
+## 0.3.0 多语言与打包 · 2026 年 12 月 18 日
+
+- `cargo test --locked` 单独验证解析、渲染和命令行行为。[118 行人工样例](../tests/fixtures/languages.simulated.txt)覆盖编译回显、构建进度和诊断。另有运行与交互命令的原样重放测试。样例用于检查识别规则，不能据此推断本机已安装全部工具。
+- `python3 tests/languages.py` 的 23 项真实对照全部通过。实际调用 javac、Go、gfortran、tsc、Python、Ruby、Node.js、luac、protoc、glslangValidator、glslc、Bison、Flex、pdfLaTeX、npm 与 Meson。检查成功和失败的退出码、预期动作、输出文件是否生成，并逐字节对比三个程序运行场景的标准输出和错误流。
+- `python3 tests/acceptance.py` 的 41 项既有验收全部通过，涵盖 GCC、G++、Clang、Make、Verilator、Icarus、CMake、Ninja、Cargo、rustc、Fish、信号、长行和配置恢复。以上两组外部测试在本机均无跳过。另一个环境若缺少编译器，测试会单列缺失项。
+- `buildlens --list-tools` 的 136 个候选命令名包括交叉工具名、别名和按调用方式原样转发的命令。使用 `buildlens doctor` 查看本机的命令位置。测试过的版本与其他平台或版本之间仍可能有诊断格式差异。
+
 ## 0.2.0 详细模式 · 2026 年 12 月 18 日
 
 - `cargo fmt --check`、严格 Clippy、15 个 Rust 测试和 Release 构建通过。真实编译及终端套件 41 组通过、0 跳过，新增详细模式对静默和回显启动的交互检查。

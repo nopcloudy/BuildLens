@@ -56,6 +56,10 @@ def tty(*args, replies=(), env=None, timeout=15):
     """Fork a real controlling PTY. Never send a signal to the developer's process group."""
     pid, fd = pty.fork()
     if pid == 0:
+        # A non-interactive shell can start this suite in the background with
+        # SIGINT and SIGQUIT ignored. Model a fresh foreground job in the PTY.
+        for sig in (signal.SIGINT, signal.SIGQUIT):
+            signal.signal(sig, signal.SIG_DFL)
         os.chdir(ROOT)
         os.execvpe(str(args[0]), [str(x) for x in args], env or ENV)
     end = time.monotonic() + timeout

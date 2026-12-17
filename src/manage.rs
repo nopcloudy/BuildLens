@@ -152,6 +152,11 @@ pub fn install() -> io::Result<()> {
     Ok(())
 }
 pub fn uninstall() -> io::Result<()> {
+    if env::current_exe()?.starts_with("/usr/bin") {
+        return Err(io::Error::other(
+            "此文件归系统包管理器维护，请用 paru -R buildlens 卸载",
+        ));
+    }
     let recorded = hashes(read(&receipt())?.as_deref())?;
     if recorded.is_empty() {
         return Err(io::Error::other("没有安装记录，未删除任何文件"));
@@ -209,11 +214,11 @@ pub fn set_enabled(enabled: bool) -> io::Result<()> {
 }
 fn report_fish() {
     let check = r#"
-    for t in make gcc g++ clang clang++ verilator iverilog vvp cmake ninja cargo rustc ld ar objcopy objdump buildlens
+    for t in buildlens $argv
         if abbr -q -- $t
             echo "Fish 缩写冲突 $t"
         else if functions -q -- $t
-            if not functions --details $t | string match -q '*/fish/conf.d/buildlens.fish'
+            if not functions --details $t | string match -qr '/fish/(vendor_)?conf\.d/buildlens\.fish$'
                 echo "Fish 同名函数 $t ("(functions --details $t)")，包括 grc 包装在内的已有函数优先"
             end
         end
@@ -221,6 +226,7 @@ fn report_fish() {
     "#;
     match Command::new("fish")
         .args(["-i", "-c", check])
+        .args(crate::parser::toolchains::TOOLS.split_whitespace())
         .stdin(std::process::Stdio::null())
         .output()
     {
@@ -229,6 +235,11 @@ fn report_fish() {
     }
 }
 pub fn show(cmd: &str) -> io::Result<()> {
+    let integration = if fish().is_file() {
+        fish()
+    } else {
+        PathBuf::from("/usr/share/fish/vendor_conf.d/buildlens.fish")
+    };
     let cfg = Config::load().map_err(io::Error::other)?;
     let file = config();
     if cmd == "config" {
@@ -253,12 +264,12 @@ pub fn show(cmd: &str) -> io::Result<()> {
         },
         cfg.general.theme,
         file.display(),
-        if fish().is_file() {
+        if integration.is_file() {
             "已安装"
         } else {
             "未安装"
         },
-        fish().display()
+        integration.display()
     );
     if cmd == "doctor" {
         println!(
@@ -270,30 +281,10 @@ pub fn show(cmd: &str) -> io::Result<()> {
             log_dir().display()
         );
         if let Some(path) = env::var_os("PATH") {
-            for name in [
-                "buildlens",
-                "fish",
-                "make",
-                "gcc",
-                "g++",
-                "clang",
-                "clang++",
-                "verilator",
-                "iverilog",
-                "vvp",
-                "ld",
-                "ar",
-                "objcopy",
-                "objdump",
-                "cmake",
-                "ninja",
-                "cargo",
-                "rustc",
-                "yosys",
-                "sbt",
-                "mill",
-                "grc",
-            ] {
+            for name in ["buildlens", "fish", "grc"]
+                .into_iter()
+                .chain(crate::parser::toolchains::TOOLS.split_whitespace())
+            {
                 let location = env::split_paths(&path).map(|p| p.join(name)).find(|p| {
                     p.metadata()
                         .is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
