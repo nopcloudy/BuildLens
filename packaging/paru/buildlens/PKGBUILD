@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: 0BSD
+# Maintainer: nopcloudy
+pkgname=buildlens
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='Streaming build logs and compiler diagnostics for interactive Linux terminals'
+arch=('x86_64')
+url='https://github.com/nopcloudy/BuildLens'
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=('fish: automatic interactive command wrappers')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('151e2a1d25c9f9d04b8058f7edf78a46773ee3ccaeda5fbdedec5c5536691c30')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  cargo fetch --locked --target x86_64-unknown-linux-gnu
+}
+
+_build_env() {
+  # Keep release binaries portable on hosts that default to -march=native.
+  export RUSTFLAGS="${RUSTFLAGS:-} -C target-cpu=x86-64"
+  # Keep local user and compilation paths out of Rust panic messages.
+  export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$srcdir=/build"
+  export CFLAGS="${CFLAGS:-} -march=x86-64 -mtune=generic"
+  export CARGO_TARGET_DIR="$srcdir/target"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  _build_env
+  cargo build --release --frozen
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  _build_env
+  cargo test --release --frozen
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 "$srcdir/target/release/buildlens" "$pkgdir/usr/bin/buildlens"
+  install -Dm644 integrations/fish/buildlens.fish "$pkgdir/usr/share/fish/vendor_conf.d/buildlens.fish"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md README.zh-CN.md config.example.toml
+  install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname/docs" docs/*.md
+}

@@ -1,0 +1,17 @@
+pkgbase = buildlens
+	pkgdesc = Streaming build logs and compiler diagnostics for interactive Linux terminals
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://github.com/nopcloudy/BuildLens
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	depends = gcc-libs
+	depends = glibc
+	optdepends = fish: automatic interactive command wrappers
+	options = !lto
+	options = !debug
+	source = buildlens-0.3.0.tar.gz::https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0.tar.gz
+	sha256sums = 151e2a1d25c9f9d04b8058f7edf78a46773ee3ccaeda5fbdedec5c5536691c30
+
+pkgname = buildlens
