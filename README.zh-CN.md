@@ -20,7 +20,24 @@ BuildLens 给交互式 Fish 中的构建命令整理输出。Rust 实现，面�
 
 ## 快速开始
 
-### Arch Linux 和 CachyOS（x86_64）
+### 通过 paru 按包名安装（Arch Linux / CachyOS x86_64）
+
+**当前软件源为 GitHub，AUR 尚未上架。** 要使用 `paru -S buildlens`，只需在 `~/.config/paru/paru.conf` 末尾添加下面这一段。如果设置过 `PARU_CONF` 或 `XDG_CONFIG_HOME`，请修改实际生效的用户配置。新建配置时，建议在文件开头加上 `Include = /etc/paru.conf` 保留系统设置。已有配置请勿覆盖。可参考[完整配置示例](packaging/paru/paru.conf)。
+
+```ini
+[buildlens-github]
+Url = https://github.com/nopcloudy/BuildLens.git
+Path = packaging/paru/buildlens
+```
+
+```sh
+paru -Sy --pkgbuilds
+paru -S buildlens
+```
+
+第一条命令刷新 PKGBUILD 仓库，出现变更时请先审阅。第二条用[打包配方](packaging/paru/buildlens/PKGBUILD)从 GitHub 正式版源码构建并安装。可用 `paru -Si buildlens` 查看来源和版本。自定义来源优先于 AUR 的同名包，删除 `[buildlens-github]` 配置段即可停用。无需修改 `pacman.conf`。
+
+### 下载预编译包安装（Arch Linux / CachyOS x86_64）
 
 从 [v0.3.0 发布页](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0) 下载 [Arch 安装包](https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst)，也可以直接在空目录执行下面的命令。下载成功且 SHA-256 校验通过后，才会调用 `paru` 安装。随后打开新的 Fish。
 
@@ -29,8 +46,6 @@ curl -fLO --retry 3 --retry-all-errors https://github.com/nopcloudy/BuildLens/re
 echo 'e41f9418443c81027cb7516dc8248c4a694f02632020d3d472d86ef12b16f974  buildlens-0.3.0-1-x86_64.pkg.tar.zst' | sha256sum -c - &&
 paru -U ./buildlens-0.3.0-1-x86_64.pkg.tar.zst
 ```
-
-BuildLens 尚未提交至 AUR。目前可通过上面的发布包安装，也可以从源码构建。
 
 系统包通过 `paru -R buildlens` 卸载。要自行打包，在安装了 base-devel、Git 和 Rust 的 Arch 上使用干净的 Git 检出，执行 `bash packaging/arch/release.sh`。构建结果与 AUR 配方在 `dist/`。发布时必须使用与标签提交一致的源码包，详见[发布手册](docs/publishing.md)。
 

@@ -18,7 +18,24 @@ This abbreviated example shows the default view. No changes to the project's Mak
 
 ## Install
 
-### Arch Linux and CachyOS on x86_64
+### Arch Linux and CachyOS · install by name with paru
+
+The package is available from this GitHub repository for x86_64. **AUR submission is pending.** To enable `paru -S buildlens`, add the following section to `~/.config/paru/paru.conf` once. If you use `PARU_CONF` or `XDG_CONFIG_HOME`, update the active user configuration instead. When creating a new configuration, start it with `Include = /etc/paru.conf` to retain the system settings. See the [full example](packaging/paru/paru.conf).
+
+```ini
+[buildlens-github]
+Url = https://github.com/nopcloudy/BuildLens.git
+Path = packaging/paru/buildlens
+```
+
+```sh
+paru -Sy --pkgbuilds
+paru -S buildlens
+```
+
+Review the repository changes when prompted. The first command refreshes PKGBUILD repositories. The second builds from the published source archive using the [package recipe](packaging/paru/buildlens/PKGBUILD). This source takes priority over the AUR for matching package names. To stop using it, remove the `[buildlens-github]` section. No changes to `pacman.conf` are required.
+
+### Arch Linux and CachyOS · install a prebuilt package
 
 Download the [Arch package](https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst) from [v0.3.0](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0), or run the commands below in an empty directory. They verify the SHA-256 digest before installing with [paru](https://github.com/Morganamilo/paru).
 
@@ -27,8 +44,6 @@ curl -fLO --retry 3 --retry-all-errors https://github.com/nopcloudy/BuildLens/re
 echo 'e41f9418443c81027cb7516dc8248c4a694f02632020d3d472d86ef12b16f974  buildlens-0.3.0-1-x86_64.pkg.tar.zst' | sha256sum -c - &&
 paru -U ./buildlens-0.3.0-1-x86_64.pkg.tar.zst
 ```
-
-BuildLens is awaiting AUR submission. For now, use the release package above or build from source.
 
 The package includes the binary and a vendor Fish script. Open a new interactive Fish session. Remove the package with `paru -R buildlens`. Use one installation method at a time. A previous user installation may take precedence on PATH.
 

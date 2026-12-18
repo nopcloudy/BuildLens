@@ -2,6 +2,7 @@
 
 ## 0.3.0 多语言与打包 · 2026 年 12 月 18 日
 
+- 使用 paru 2.2.1，在独立的 `PARU_CONF` 和空缓存中配置 [GitHub 来源](../packaging/paru/paru.conf)。`paru -Sy --pkgbuilds` 拉取仓库并审阅变更，`paru -Si buildlens` 显示 `buildlens-github` 和 `0.3.0-1`。核对配方后，`paru -S buildlens` 完成源文件校验、编译和安装。验收用临时权限助手将 pacman 安装目标限制在隔离目录，启用依赖检查。安装后确认有 136 个命令名，C 和 Verilog 样例分别显示 CC 和 RTL。未添加来源时不能据此推断 AUR 可用。
 - [GitHub 正式版](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0)的源码包与标签提交 `42f30e1` 的 `git archive` 归档一致。使用空的源码目录运行 `makepkg --verifysource`，校验通过后从公开下载的源码重新构建，19 项 Rust 测试全部通过。GitHub Actions 的 [Linux 和 Arch 构建](https://github.com/nopcloudy/BuildLens/actions/runs/50226023544)也均通过。
 - 在空目录按中英文 README 的相同命令从 GitHub 下载 x86_64 包，核对 SHA-256 并通过 `paru -U` 安装。测试使用 fakeroot、临时根目录和主机现有 glibc、gcc-libs 的包记录，启用依赖检查。已验证包内程序、Fish vendor 脚本以及 C++、Java、Verilog 输出。此项仅验证本地包安装，AUR 按包名安装需要独立验收。
 - `cargo test --locked` 单独验证解析、渲染和命令行行为。[118 行人工样例](../tests/fixtures/languages.simulated.txt)覆盖编译回显、构建进度和诊断。另有运行与交互命令的原样重放测试。样例用于检查识别规则，不能据此推断本机已安装全部工具。
