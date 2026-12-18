@@ -2,6 +2,8 @@
 
 ## 0.3.0 多语言与打包 · 2026 年 12 月 18 日
 
+- [GitHub 正式版](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0)的源码包与标签提交 `42f30e1` 的 `git archive` 归档一致。使用空的源码目录运行 `makepkg --verifysource`，校验通过后从公开下载的源码重新构建，19 项 Rust 测试全部通过。GitHub Actions 的 [Linux 和 Arch 构建](https://github.com/nopcloudy/BuildLens/actions/runs/50226023544)也均通过。
+- 在空目录按中英文 README 的相同命令从 GitHub 下载 x86_64 包，核对 SHA-256 并通过 `paru -U` 安装。测试使用 fakeroot、临时根目录和主机现有 glibc、gcc-libs 的包记录，启用依赖检查。已验证包内程序、Fish vendor 脚本以及 C++、Java、Verilog 输出。此项仅验证本地包安装，AUR 按包名安装需要独立验收。
 - `cargo test --locked` 单独验证解析、渲染和命令行行为。[118 行人工样例](../tests/fixtures/languages.simulated.txt)覆盖编译回显、构建进度和诊断。另有运行与交互命令的原样重放测试。样例用于检查识别规则，不能据此推断本机已安装全部工具。
 - `python3 tests/languages.py` 的 23 项真实对照全部通过。实际调用 javac、Go、gfortran、tsc、Python、Ruby、Node.js、luac、protoc、glslangValidator、glslc、Bison、Flex、pdfLaTeX、npm 与 Meson。检查成功和失败的退出码、预期动作、输出文件是否生成，并逐字节对比三个程序运行场景的标准输出和错误流。
 - `python3 tests/acceptance.py` 的 41 项既有验收全部通过，涵盖 GCC、G++、Clang、Make、Verilator、Icarus、CMake、Ninja、Cargo、rustc、Fish、信号、长行和配置恢复。以上两组外部测试在本机均无跳过。另一个环境若缺少编译器，测试会单列缺失项。

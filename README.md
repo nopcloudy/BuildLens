@@ -20,15 +20,19 @@ This abbreviated example shows the default view. No changes to the project's Mak
 
 ### Arch Linux and CachyOS on x86_64
 
-With a local release package, verify its checksum against the release manifest and install it with [paru](https://github.com/Morganamilo/paru).
+Download the [Arch package](https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst) from [v0.3.0](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0), or run the commands below in an empty directory. They verify the SHA-256 digest before installing with [paru](https://github.com/Morganamilo/paru).
 
 ```sh
+curl -fLO --retry 3 --retry-all-errors https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst &&
+echo 'e41f9418443c81027cb7516dc8248c4a694f02632020d3d472d86ef12b16f974  buildlens-0.3.0-1-x86_64.pkg.tar.zst' | sha256sum -c - &&
 paru -U ./buildlens-0.3.0-1-x86_64.pkg.tar.zst
 ```
 
+BuildLens is awaiting AUR submission. For now, use the release package above or build from source.
+
 The package includes the binary and a vendor Fish script. Open a new interactive Fish session. Remove the package with `paru -R buildlens`. Use one installation method at a time. A previous user installation may take precedence on PATH.
 
-To make the package from a clean Git checkout on Arch, install `base-devel`, Git and Rust, then run `bash packaging/arch/release.sh`. The package, checksums and AUR submission files will be under `dist/`. The AUR recipe requires a published upstream release. See the [release checklist](docs/publishing.md).
+To make a local package from a clean Git checkout on Arch, install `base-devel`, Git and Rust, then run `bash packaging/arch/release.sh`. The package, checksums and AUR submission files will be under `dist/`. For a release, the source archive must match the tagged commit. See the [release checklist](docs/publishing.md).
 
 ### User installation from source
 

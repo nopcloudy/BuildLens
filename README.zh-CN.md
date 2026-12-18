@@ -20,15 +20,19 @@ BuildLens 给交互式 Fish 中的构建命令整理输出。Rust 实现，面�
 
 ## 快速开始
 
-### Arch Linux 和 CachyOS 的本地包
+### Arch Linux 和 CachyOS（x86_64）
 
-在下载的 x86_64 包所在目录执行安装命令，随后打开新的 Fish。
+从 [v0.3.0 发布页](https://github.com/nopcloudy/BuildLens/releases/tag/v0.3.0) 下载 [Arch 安装包](https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst)，也可以直接在空目录执行下面的命令。下载成功且 SHA-256 校验通过后，才会调用 `paru` 安装。随后打开新的 Fish。
 
 ```sh
+curl -fLO --retry 3 --retry-all-errors https://github.com/nopcloudy/BuildLens/releases/download/v0.3.0/buildlens-0.3.0-1-x86_64.pkg.tar.zst &&
+echo 'e41f9418443c81027cb7516dc8248c4a694f02632020d3d472d86ef12b16f974  buildlens-0.3.0-1-x86_64.pkg.tar.zst' | sha256sum -c - &&
 paru -U ./buildlens-0.3.0-1-x86_64.pkg.tar.zst
 ```
 
-系统包通过 `paru -R buildlens` 卸载。要自行打包，在安装了 base-devel、Git 和 Rust 的 Arch 上使用干净的 Git 检出，执行 `bash packaging/arch/release.sh`。构建结果与 AUR 配方在 `dist/`。AUR 发布需要先上传配方引用的源码包，详见[发布手册](docs/publishing.md)。
+BuildLens 尚未提交至 AUR。目前可通过上面的发布包安装，也可以从源码构建。
+
+系统包通过 `paru -R buildlens` 卸载。要自行打包，在安装了 base-devel、Git 和 Rust 的 Arch 上使用干净的 Git 检出，执行 `bash packaging/arch/release.sh`。构建结果与 AUR 配方在 `dist/`。发布时必须使用与标签提交一致的源码包，详见[发布手册](docs/publishing.md)。
 
 ### 用户级源码安装
 
